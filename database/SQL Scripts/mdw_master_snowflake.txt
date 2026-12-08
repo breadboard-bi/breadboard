@@ -21,7 +21,7 @@ CREATE TABLE FACT_ORDER_CAPTURE
  COMMENT 'The order line number.',
   BUSINESS_UNIT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The business unit surrogate key.  This relates to the business unit dimension.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   ORDER_CAPTURE_DATE_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The order (capture) date surrogate key.  This column may be used to partition the fact table by time.',
@@ -121,7 +121,7 @@ CREATE TABLE FACT_GL_POSTED_TRANSACTION
  COMMENT 'The general ledger transaction date surrogate key.  This column may be used to partition the fact table by time.',
   TRXN_ID Varchar(36) NOT NULL
  COMMENT 'The gl posted transaction (journal entry id) source system identifier.  It is a degenerate dimension in the gl posted transaction fact table.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   BUSINESS_UNIT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The general ledger business unit surrogate key.  This relates to the business unit dimension.',
@@ -244,7 +244,7 @@ CREATE TABLE BRIDGE_ACCOUNT
  COMMENT 'The parent account identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an account in the source.',
   ACCOUNT_ID Varchar(36)
  COMMENT 'The account identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an account in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   LEVEL_NUMBER Smallint
  COMMENT 'The level of the hierarchical relationship.  For the root (top of the hierarchy), this will be 0.  For the direct subsidiary, this will be 1, etc.',
@@ -281,7 +281,7 @@ CREATE TABLE BRIDGE_BUSINESS_UNIT
  COMMENT 'The parent business unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a business unit in the source.',
   BUSINESS_UNIT_ID Varchar(36)
  COMMENT 'The business unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a business unit in the source.',
-  SOURCE_SYSTEM_SK Double DEFAULT 1
+  SOURCE_SYSTEM_SK Double DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   LEVEL_NUMBER Smallint
  COMMENT 'The level of the hierarchical relationship.  For the root (top of the hierarchy), this will be 0.  For the direct subsidiary, this will be 1, etc.',
@@ -319,7 +319,7 @@ CREATE TABLE BRIDGE_PERSON
  COMMENT 'The parent person identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a person in the source.',
   PERSON_ID Varchar(36)
  COMMENT 'The person identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a person in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   LEVEL_NUMBER Smallint
  COMMENT 'The level of the hierarchical relationship.  For the root (top of the hierarchy), this will be 0.  For the direct subsidiary, this will be 1, etc.',
@@ -354,7 +354,7 @@ CREATE TABLE DIMENSION_ACCOUNT
  COMMENT 'The account identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an account in the source.',
   ACCOUNT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system account SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -413,7 +413,7 @@ CREATE TABLE DIMENSION_ADVERTISEMENT
  COMMENT 'The advertisement surrogate key.',
   AD_ID Varchar(36)
  COMMENT 'The advertisement identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an advertisement in the source.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  This relates to the hosted client admin table.',
@@ -524,7 +524,7 @@ CREATE TABLE DIMENSION_ADVERTISEMENT_STATUS
 (
   AD_STATUS_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The advertisement status surrogate key.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  This relates to the hosted client admin table.',
@@ -563,7 +563,7 @@ CREATE TABLE DIMENSION_AGREEMENT
  COMMENT 'The agreement identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an agreement in the source.',
   AGREEMENT_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system agreement SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   AGREEMENT_RENEWAL_NUMBER Smallint
  COMMENT 'The agreement renewal number.',
@@ -616,7 +616,7 @@ CREATE TABLE DIMENSION_APPLICATION_STATUS
  COMMENT 'The application status surrogate key.',
   APPLICATION_STATUS_ID Varchar(36)
  COMMENT 'The application status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a application status in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   APPLICATION_STATUS_NAME Varchar(60)
  COMMENT 'The application status name.',
@@ -652,7 +652,7 @@ CREATE TABLE DIMENSION_BANK_ACCOUNT
  COMMENT 'The bank account identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a bank account in the source.',
   BANK_ACCOUNT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system bank account SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   BANK_ACCOUNT_NAME Varchar(60)
  COMMENT 'The bank account name.',
@@ -711,7 +711,7 @@ CREATE TABLE DIMENSION_BILL_STATUS
  COMMENT 'The bill status surrogate key.',
   BILL_STATUS_ID Varchar(36)
  COMMENT 'The bill status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a bill status in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -757,7 +757,7 @@ CREATE TABLE DIMENSION_BILL_TYPE
  COMMENT 'The bill type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a bill type in the source.',
   BILL_TYPE_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system bill type SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -796,7 +796,7 @@ CREATE TABLE DIMENSION_BUDGET_FORECAST
  COMMENT 'The source system budget forecast SETID.  This column is often used as part of the unique identifier.',
   BUDGET_FRCST_ID Varchar(36)
  COMMENT 'The budget forecast reference identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a budget forecast in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The budget reference effective date.',
@@ -839,7 +839,7 @@ CREATE TABLE DIMENSION_BUDGET_FORECAST_ITEM
   BUDGET_FRCST_SK Int NOT NULL DEFAULT 0,
   BUDGET_FRCST_ITEM_ID Varchar(36)
  COMMENT 'The budget forecast item identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a budget item in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -894,7 +894,7 @@ CREATE TABLE DIMENSION_BUSINESS_UNIT
  COMMENT 'The business unit surrogate key.',
   BUSINESS_UNIT_ID Varchar(36) NOT NULL
  COMMENT 'The business unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a business unit in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   BUSINESS_UNIT_NAME Varchar(60)
  COMMENT 'The business unit name.',
@@ -995,7 +995,7 @@ CREATE TABLE DIMENSION_CALL_RESULT
  COMMENT 'The call result identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a call result in the source.',
   CALL_RESULT_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system call result SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   CALL_RESULT_NAME Varchar(60)
  COMMENT 'The call result name.',
@@ -1038,7 +1038,7 @@ CREATE TABLE DIMENSION_CALL_TYPE
  COMMENT 'The call type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a call type in the source.',
   CALL_TYPE_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system call type SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -1076,7 +1076,7 @@ CREATE TABLE DIMENSION_CAMPAIGN_WAVE
  COMMENT 'The campaign wave surrogate key.',
   CAMPAIGN_ID Varchar(36) NOT NULL DEFAULT '-'
  COMMENT 'The marketing campaign identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a marketing campaign in the source.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   CAMPAIGN_WAVE_ID Varchar(36)
  COMMENT 'The marketing campaign wave identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a marketing campaign wave in the source.',
@@ -1426,7 +1426,7 @@ CREATE TABLE DIMENSION_CARRIER
  COMMENT 'The carrier identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a carrier in the source.',
   CARRIER_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system carrier SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   CARRIER_NAME Varchar(60)
  COMMENT 'The carrier name.',
@@ -1497,7 +1497,7 @@ CREATE TABLE DIMENSION_CASE
  COMMENT 'The caes identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a case in the source.',
   CASE_SETID Varchar(32) DEFAULT 'SHARE'
  COMMENT 'The source system case SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   CASE_DESC Varchar(255)
  COMMENT 'The case description.',
@@ -1642,7 +1642,7 @@ CREATE TABLE DIMENSION_CASE_PRIORITY
  COMMENT 'The case priority identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a case priority in the source.',
   CASE_PRIORITY_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system case priority SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   CASE_PRIORITY_CATEGORY Varchar(1)
  COMMENT 'The case priority category.',
@@ -1684,7 +1684,7 @@ CREATE TABLE DIMENSION_CASE_SEVERITY
  COMMENT 'The case severity identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a case severity in the source.',
   CASE_SEVERITY_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system case severity SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   CASE_SEVERITY_NAME Varchar(60)
  COMMENT 'The case severity name.',
@@ -1721,7 +1721,7 @@ CREATE TABLE DIMENSION_CASE_STATUS
  COMMENT 'The case status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a case status in the source.',
   CASE_STATUS_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system case status SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   CASE_STATUS_CATEGORY Varchar(1)
  COMMENT 'The case status category.',
@@ -1764,7 +1764,7 @@ CREATE TABLE DIMENSION_CHARTFIELD
  COMMENT 'The source system chartfield SETID.  This column is often used as part of the unique identifier.',
   CHARTFIELD_ID Varchar(36)
  COMMENT 'The chartfield identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a chartfield in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   CHARTFIELD_TYPE_NAME Varchar(60)
  COMMENT 'The chartfield type name.',
@@ -1805,7 +1805,7 @@ CREATE TABLE DIMENSION_CLASSIFICATION
  COMMENT 'The classification identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a classification in the source.',
   CLASSIFICATION_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system classification SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The class effective date.',
@@ -1842,7 +1842,7 @@ CREATE TABLE DIMENSION_COMPANY
  COMMENT 'The company surrogate key.',
   COMPANY_ID Varchar(36) NOT NULL
  COMMENT 'The company identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a company in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   COMPANY_NAME Varchar(60)
  COMMENT 'The company name.',
@@ -1921,7 +1921,7 @@ CREATE TABLE DIMENSION_COMPANY_PAYGROUP
  COMMENT 'The company paygroup identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a company paygroup in the source.',
   PAYGROUP_ID Varchar(36) NOT NULL
  COMMENT 'The paygroup identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a paygroup in the source',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PAYGROUP_STATUS_DATE DATETIME NULL
  COMMENT 'The paygroup status effective date.',
@@ -1969,7 +1969,7 @@ CREATE TABLE DIMENSION_CONTRACT
  COMMENT 'The contract identifier (number) in the source system.  Alone, or in combination with other columns, this value uniquely identifies a contract in the source.',
   CONTRACT_SETID Varchar(32) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system contract SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   CONTRACT_NAME Varchar(60)
  COMMENT 'The contract name.',
@@ -2014,7 +2014,7 @@ CREATE TABLE DIMENSION_COST_CENTER
  COMMENT 'The cost center identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a cost center in the source.',
   COST_CENTER_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system cost center SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -2051,7 +2051,7 @@ CREATE TABLE DIMENSION_CURRENCY
  COMMENT 'The currency surrogate key.',
   CURRENCY_ID Varchar(36) NOT NULL
  COMMENT 'The currency identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a currency in the source.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -2100,7 +2100,7 @@ CREATE TABLE DIMENSION_CUSTOMER
  COMMENT 'The customer identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a customer in the source.',
   CUSTOMER_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -2271,7 +2271,7 @@ CREATE TABLE DIMENSION_CUSTOMER_CONTACT
  COMMENT 'The customer contact surrogate key.',
   CUSTOMER_CONTACT_ID Varchar(36) NOT NULL
  COMMENT 'The customer contact identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a customer contact in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   CUSTOMER_CONTACT_NAME Varchar(60)
  COMMENT 'The customer contact name (GIVEN + FAMILY).',
@@ -2308,7 +2308,7 @@ CREATE TABLE DIMENSION_DAY
 (
   DATE_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The day surrogate key.  This smart key is loaded with the date value in the format YYYYMMDD.',
-  SOURCE_SYSTEM_SK Int 
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   BUSINESS_UNIT_ID Varchar(36) DEFAULT 'SHARE'
  COMMENT 'The business unit identifier in the source system.  It may be used in combination with other identifiers to uniquely identify a dimension in the source system.',
@@ -2427,7 +2427,7 @@ CREATE TABLE DIMENSION_WEEK
 (
   WEEK_SK INT IDENTITY(1,1)
  COMMENT 'The calendar week surrogate key.',
-  SOURCE_SYSTEM_SK Int 
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -2472,7 +2472,7 @@ CREATE TABLE DIMENSION_DEPARTMENT
  COMMENT 'The department identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a department in the source.',
   DEPARTMENT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system department SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_STATUS_DATE DATETIME NULL
  COMMENT 'The effective status date.',
@@ -2531,7 +2531,7 @@ CREATE TABLE DIMENSION_DOCUMENT_TYPE
  COMMENT 'The document type identifier in the source system.',
   DOCUMENT_TYPE_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system document type SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   DOCUMENT_TYPE_CATEGROY Varchar(60)
  COMMENT 'The document type category.',
@@ -2576,7 +2576,7 @@ CREATE TABLE DIMENSION_EMPLOYEE_JOB_ACTION
  COMMENT 'The job action effective date surrogate key.  This relates to the day dimension.',
   JOB_ACTION_SEQUENCE_ID Int DEFAULT 0
  COMMENT 'The job action sequence identifier (number) in the source system.',
-  SOURCE_SYSTEM_SK Int 
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   JOB_ACTION_SK Int NOT NULL DEFAULT 0
  COMMENT 'The job action surrogate key.  This relates to the job action dimension.',
@@ -2761,7 +2761,7 @@ CREATE TABLE DIMENSION_FISCAL_PERIOD
  COMMENT 'This fiscal period in the source system.',
   BUSINESS_UNIT_ID Varchar(36) DEFAULT 'SHARE'
  COMMENT 'The business unit identifier in the source system.  It may be used in combination with other identifiers to uniquely identify a dimension in the source system.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   FISCAL_PERIOD_NUMBER Int
  COMMENT 'The fiscal year period number.',
@@ -2812,7 +2812,7 @@ CREATE TABLE DIMENSION_FUND
  COMMENT 'The fund identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a fund in the source.',
   FUND_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system fund SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The fund effective date.',
@@ -2849,7 +2849,7 @@ CREATE TABLE DIMENSION_GEOGRAPHIC_LOCATION
  COMMENT 'The geographic location surrogate key.',
   GEO_LOCATION_ID Int NOT NULL DEFAULT 0
  COMMENT 'The geographic location identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a geographic location in the source.  Note:  this identifier is reused by MaxMind.  This means that identifier ID 1 may point to a location in China in one file, but in a subsequent file it may point to Brazil.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   ISO_3166_COUNTRY_CODE Varchar(32) DEFAULT '-'
  COMMENT 'The ISO 3166 country code.',
@@ -2910,7 +2910,7 @@ CREATE TABLE DIMENSION_GL_ADJUSTMENT
  COMMENT 'The general ledger adjustment identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a general ledger adjustment in the source.',
   GL_ADJUSTMENT_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system general ledger adjustment SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The general ledger adjustment effective date.',
@@ -2949,7 +2949,7 @@ CREATE TABLE DIMENSION_GL_BOOK
  COMMENT 'The source system general ledger book  SETID.  This column is often used as part of the unique identifier.',
   GL_BOOK_ID Varchar(36)
  COMMENT 'The general ledger book identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a general ledger book in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The general ledger book effective date.',
@@ -2990,7 +2990,7 @@ CREATE TABLE DIMENSION_PRODUCT_LOT
  COMMENT 'The product identifier in the source system.',
   PRODUCT_LOT_SETID Varchar(32) DEFAULT 'SHARE'
  COMMENT 'The source system product lot SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PRODUCT_LOT_NAME Varchar(60)
  COMMENT 'The product lot name.',
@@ -3027,7 +3027,7 @@ CREATE TABLE DIMENSION_JOBCODE
  COMMENT 'The jobcode identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a jobcode in the source.',
   JOBCODE_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system jobcode SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -3128,7 +3128,7 @@ CREATE TABLE DIMENSION_JOB_ACTION
  COMMENT 'The job action surrogate key.',
   JOB_ACTION_ID Varchar(36) NOT NULL
  COMMENT 'The job action identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a job action in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   JOB_ACTION_EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The job action effective date.',
@@ -3173,7 +3173,7 @@ CREATE TABLE DIMENSION_KEYWORD_PHRASE
  COMMENT 'The keyword phrase surrogate key.',
   KEYWORD_ID Varchar(60)
  COMMENT 'The keyword phrase identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a keyword phrase in the source.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int  DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -3326,7 +3326,7 @@ CREATE TABLE DIMENSION_LEDGER
  COMMENT 'The source system ledger SETID.  This column is often used as part of the unique identifier.',
   LEDGER_ID Varchar(36)
  COMMENT 'The ledger identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a ledger in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -3367,7 +3367,7 @@ CREATE TABLE DIMENSION_LOCATION
  COMMENT 'The location identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a location in the source.',
   LOCATION_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -3442,7 +3442,7 @@ CREATE TABLE DIMENSION_MARKETING_CHANNEL
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
   CHANNEL_ID Varchar(36) NOT NULL
  COMMENT 'The marketing channel identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a region in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   CHANNEL_NAME Varchar(60)
  COMMENT 'The channel name.',
@@ -3491,7 +3491,7 @@ CREATE TABLE DIMENSION_MARKETING_SEGMENT
  COMMENT 'The marketing segment identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a marketing campaign in the source.',
   SEGMENT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   SEGMENT_NAME Varchar(60)
  COMMENT 'The marketing segment name.',
@@ -3546,7 +3546,7 @@ CREATE TABLE DIMENSION_MARKETING_STATUS
  COMMENT 'The marketing status surrogate key.',
   MARKETING_STATUS_ID Varchar(36)
  COMMENT 'The marketing status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a marketing status in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   MARKETING_STATUS_NAME Varchar(60)
  COMMENT 'The marketing status name.',
@@ -3694,7 +3694,7 @@ CREATE TABLE DIMENSION_OPERATING_UNIT
  COMMENT 'The operating unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an operating unit in the source.',
   OPERATING_UNIT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system operating unit SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -3733,7 +3733,7 @@ CREATE TABLE DIMENSION_ORDER_CAPTURE
  COMMENT 'The order (capture) source system identifier.  It is a degenerate dimension in the order capture fact table.',
   ORDER_CAPTURE_SETID Varchar(32) DEFAULT 'SHARE'
  COMMENT 'The source system order SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   ORDER_CAPTURE_DESC Varchar(255)
  COMMENT 'The order capture description.',
@@ -3796,7 +3796,7 @@ CREATE TABLE DIMENSION_ORDER_STATUS
  COMMENT 'The order status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an order status in the source.',
   ORDER_STATUS_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   ORDER_STATUS_NAME Varchar(60)
  COMMENT 'The order status name.',
@@ -3832,7 +3832,7 @@ CREATE TABLE DIMENSION_ORDER_TYPE
  COMMENT 'The order type surrogate key.',
   ORDER_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The order type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an order type in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   ORDER_TYPE_NAME Varchar(60)
  COMMENT 'The order type name.',
@@ -3867,7 +3867,7 @@ CREATE TABLE DIMENSION_PARTNER
  COMMENT 'The partner surrogate key.',
   PARTNER_ID Varchar(36)
  COMMENT 'The partner identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a partner in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PARTNER_NAME Varchar(60)
  COMMENT 'The partner name.',
@@ -3912,7 +3912,7 @@ CREATE TABLE DIMENSION_PARTNER_CONTACT
  COMMENT 'The partner contact surrogate key.',
   PARTNER_CONTACT_ID Varchar(36)
  COMMENT 'The partner contact identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a partner contact in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PARTNER_CONTACT_NAME Varchar(60)
  COMMENT 'The partner contact name.',
@@ -3945,7 +3945,7 @@ CREATE TABLE DIMENSION_PAYMENT_METHOD
  COMMENT 'The payment method surrogate key.',
   PAYMENT_METHOD_ID Varchar(36) NOT NULL
  COMMENT 'The payment method identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a payment method in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PAYMENT_METHOD_NAME Varchar(60)
  COMMENT 'The payment method name.',
@@ -3982,7 +3982,7 @@ CREATE TABLE DIMENSION_PAYMENT_TERMS
  COMMENT 'The payment terms identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a payment term in the source.',
   PAYMENT_TERMS_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system payment terms SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PAYMENT_TERMS_NAME Varchar(60)
  COMMENT 'The payment terms name.',
@@ -4025,7 +4025,7 @@ CREATE TABLE DIMENSION_PERSON
  COMMENT 'The person identifier in the source system.  Alone, or in combination with other columns, (e.g., business unit, source system), this value uniquely identifies an person in the source.',
   PERSON_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PERSON_MASTER_SK Int DEFAULT 0
  COMMENT 'The person master surrogate key consolidates the same person that may occur in several source systems.  It is utilized by customers that have this rationalization requirement.  It is independent of SCD2 surrogate keys and it is not used in intrasystem hierarchies.',
@@ -4231,7 +4231,7 @@ CREATE TABLE DIMENSION_PERSON
  COMMENT = 'The person dimension.'
 ;
 
-ALTER TABLE DIMENSION_PERSON ADD UNIQUE (EMPLOYEE_ID,PERSON_SETID,SOURCE_SYSTEM_SK);
+ALTER TABLE DIMENSION_PERSON ADD UNIQUE (PERSON_ID,PERSON_SETID,SOURCE_SYSTEM_SK);
 
 ALTER TABLE DIMENSION_PERSON ADD  PRIMARY KEY (PERSON_SK)
 ;
@@ -4244,7 +4244,7 @@ CREATE TABLE DIMENSION_POSITION
  COMMENT 'The position surrogate key.',
   POSITION_ID Varchar(36) NOT NULL
  COMMENT 'The position identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a position in the source.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE_SK Int  DEFAULT 0
  COMMENT 'The effective date surrogate key.  This relates to the day dimension.',
@@ -4365,7 +4365,7 @@ CREATE TABLE DIMENSION_PRODUCT
  COMMENT 'The product identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a product in the source.',
   PRODUCT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -4492,7 +4492,7 @@ CREATE TABLE DIMENSION_PROGRAM
  COMMENT 'The program source system SETID.  This column is often used as part of the unique identifier.',
   PROGRAM_ID Varchar(36)
  COMMENT 'The program identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a program in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE  DATETIME 
  COMMENT 'The program effective date.',
@@ -4531,7 +4531,7 @@ CREATE TABLE DIMENSION_PROJECT
  COMMENT 'The project identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a project in the source.',
   PROJECT_SETID Varchar(32) DEFAULT 'SHARE'
  COMMENT 'The source system project SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PROJECT_NAME Varchar(60)
  COMMENT 'The project name.',
@@ -4574,7 +4574,7 @@ CREATE TABLE DIMENSION_PROVIDER_GROUP
  COMMENT 'The provider group identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a provider group in the source.',
   PROVIDER_GROUP_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system provider group SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PROVIDER_GROUP_DESC Varchar(255)
  COMMENT 'The provider group description.',
@@ -4613,7 +4613,7 @@ CREATE TABLE DIMENSION_RECRUITMENT_CHANNEL
  COMMENT 'The recruitment channel source system SETID.  This column is often used as part of the unique identifier.',
   RECRUITMENT_CHANNEL_ID Varchar(36) NOT NULL
  COMMENT 'The recruitment channel identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a recruitment channel in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -4656,7 +4656,7 @@ CREATE TABLE DIMENSION_RECRUITMENT_EVENT
  COMMENT 'The recruitment event identifier in the source system.  Alone, or in combination with other columns, (e.g., recruitment event, setid, source system), this value uniquely identifies a recruitment event in the source.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   RECRUITMENT_EVENT_NAME Varchar(60)
  COMMENT 'The recruitment event name.',
@@ -4733,7 +4733,7 @@ CREATE TABLE DIMENSION_REGION
  COMMENT 'The region surrogate key.',
   REGION_ID Varchar(36)
  COMMENT 'The region identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a region in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   REGION_NAME Varchar(60)
  COMMENT 'The region name.  For example, North America, Europe, etc.',
@@ -4770,7 +4770,7 @@ CREATE TABLE DIMENSION_REGULATORY_REGION
  COMMENT 'The regulatory region surrogate key.',
   REGULATORY_REGION_ID Varchar(36)
  COMMENT 'The regulatory region source system identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   REGULATORY_REGION_NAME Varchar(60)
  COMMENT 'The regulatory region name.',
@@ -4807,7 +4807,7 @@ CREATE TABLE DIMENSION_RETURN_REASON
  COMMENT 'The return reason surrogate key.',
   RETURN_REASON_ID Varchar(36) NOT NULL
  COMMENT 'The return reason identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an return reason in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   RETURN_REASON_NAME Varchar(60)
  COMMENT 'The return reason name.',
@@ -4838,11 +4838,11 @@ ALTER TABLE DIMENSION_RETURN_REASON ADD  PRIMARY KEY (RETURN_REASON_SK)
 
 CREATE TABLE DIMENSION_RETURN_TYPE
 (
-  RETURN_TYPE_SK Int NOT NULL DEFAULT 0
+  RETURN_TYPE_SK INT IDENTITY(1,1)
  COMMENT 'The return type surrogate key.',
   RETURN_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The return type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an return type in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   RETURN_TYPE_NAME Varchar(60)
  COMMENT 'The return type name.',
@@ -4879,7 +4879,7 @@ CREATE TABLE DIMENSION_SALARY_PLAN
  COMMENT 'The salary admin plan identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a salary admin plan in the source.',
   SALARY_PLAN_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system salary admin plan SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   SALARY_GRADE_ID Varchar(36)
  COMMENT 'The salary grade source system identifier.',
@@ -5008,7 +5008,7 @@ CREATE TABLE DIMENSION_SALES_CHANNEL
  COMMENT 'The sales channel identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a sales channel in the source.',
   SALES_CHANNEL_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The sales channel source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -5049,7 +5049,7 @@ CREATE TABLE DIMENSION_SALES_LEAD
  COMMENT 'The source system sales lead SETID.  This column is often used as part of the unique identifier.',
   SALES_LEAD_DESC Varchar(255)
  COMMENT 'The sales lead description.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   SALES_LEAD_OWNER_ID Varchar(36)
  COMMENT 'The sales lead owner identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a sales lead owner in the source.',
@@ -5106,7 +5106,7 @@ CREATE TABLE DIMENSION_SALES_LEAD_CHANNEL
  COMMENT 'The lead channel identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a lead channel in the source.',
   SALES_LEAD_CHANNEL_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The lead channel source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   SALES_LEAD_CHANNEL_NAME Varchar(60)
  COMMENT 'The lead channel name.',
@@ -5145,7 +5145,7 @@ CREATE TABLE DIMENSION_SALES_LEAD_TYPE
  COMMENT 'The sales lead type surrogate key.',
   SALES_LEAD_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The sales lead type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an sales lead type in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   SALES_LEAD_TYPE_NAME Varchar(60)
  COMMENT 'The sales lead type name.',
@@ -5182,7 +5182,7 @@ CREATE TABLE DIMENSION_SALES_OPPORTUNITY
  COMMENT 'The sales opportunity identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a sales opportunity in the source.',
   SALES_OPPORTUNITY_SETID Varchar(32) DEFAULT 'SHARE'
  COMMENT 'The source system sales lead SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   SALES_OPPORTUNITY_NAME Varchar(60)
  COMMENT 'The sales opportunity name.',
@@ -5223,7 +5223,7 @@ CREATE TABLE DIMENSION_SHIPMENT_PRIORITY
  COMMENT 'The shipment priority surrogate key.',
   SHIP_PRIORITY_ID Varchar(36) NOT NULL
  COMMENT 'The shipment priority identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a shipment priority in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   SHIP_PRIORITY_NAME Varchar(60)
  COMMENT 'The shipment priority name.',
@@ -5258,7 +5258,7 @@ CREATE TABLE DIMENSION_SHIPMENT_ROUTE
  COMMENT 'The shipment route surrogate key.',
   SHIP_ROUTE_ID Varchar(36) NOT NULL
  COMMENT 'The shipment route identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a shipment route in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   SHIP_ROUTE_NAME Varchar(60)
  COMMENT 'The shipment route name.',
@@ -5299,7 +5299,7 @@ CREATE TABLE DIMENSION_SHIPMENT_TYPE
  COMMENT 'The shipment type surrogate key.',
   SHIP_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The shipment type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a shipment type in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   SHIP_TYPE_NAME Varchar(60)
  COMMENT 'The shipment type name.',
@@ -5330,7 +5330,7 @@ ALTER TABLE DIMENSION_SHIPMENT_TYPE ADD  PRIMARY KEY (SHIP_TYPE_SK)
 
 CREATE TABLE DIMENSION_SOURCE_SYSTEM
 (
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source  system surrogate key.  The SOURCE_SYSTEM_SK and SOURCE_SYSTEM_ID should  be valued exactly the same, i.e., for a given source system with a  SOURCE_SYSTEM_ID = 1, the SOURCE_SYSTEM_SK will also be = 1.  Both the  SOURCE_SYSTEM_ID and the SOURCE_SYSTEM_SK are owned by your clients analytics team they will have no meaning outside of this context.',
   SOURCE_SYSTEM_ID Varchar(36)
  COMMENT 'The source system  identifier.  The SOURCE_SYSTEM_SK and SOURCE_SYSTEM_ID should be valued exactly  the same, i.e., for a given source system with a SOURCE_SYSTEM_ID = 1,  the SOURCE_SYSTEM_SK will also be = 1.  Both the SOURCE_SYSTEM_ID and  the SOURCE_SYSTEM_SK are  owned  by your clients analytics team   they  will have no meaning outside of this context.',
@@ -5373,7 +5373,7 @@ CREATE TABLE DIMENSION_STATISTICS
  COMMENT 'The statistics identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies statistics in the source.',
   STATISTICS_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The statistics source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The statistics effective date.',
@@ -5410,7 +5410,7 @@ CREATE TABLE DIMENSION_SUBLEDGER
  COMMENT 'The subledger surrogate key.',
   SUBLEDGER_ID Varchar(36)
  COMMENT 'The subledger identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a subledger in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   SUBLEDGER_NAME Varchar(60)
  COMMENT 'The subledger name.',
@@ -5453,7 +5453,7 @@ CREATE TABLE DIMENSION_SUPPLIER
  COMMENT 'The supplier identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a supplier in the source.',
   SUPPLIER_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   SUPPLIER_NAME Varchar(60)
  COMMENT 'The supplier name.  If the supplier is a person, the name may be formatted FAMILY NAME, GIVEN NAME.',
@@ -5619,7 +5619,7 @@ CREATE TABLE DIMENSION_TIME_REPORT_CODE
  COMMENT 'The time report code identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a time report code in the source.',
   TIME_REPORT_CODE Varchar(32)
  COMMENT 'The time report code.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_STATUS_DATE DATETIME NULL
  COMMENT 'The effective status date.',
@@ -5664,7 +5664,7 @@ CREATE TABLE DIMENSION_TRANSACTION_STATUS
  COMMENT 'The transaction status surrogate key.',
   TRXN_STATUS_ID Varchar(36) NOT NULL
  COMMENT 'The transaction status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a transaction status in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   TRXN_STATUS_NAME Varchar(60)
  COMMENT 'The transaction status name.',
@@ -5705,7 +5705,7 @@ CREATE TABLE DIMENSION_TRANSACTION_TYPE
  COMMENT 'The transaction type surrogate key.',
   TRXN_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The transaction type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a transaction type in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   TRXN_TYPE_NAME Varchar(60)
  COMMENT 'The transaction type name.',
@@ -5750,7 +5750,7 @@ CREATE TABLE DIMENSION_UNIT_OF_MEASURE
  COMMENT 'The unit of measure surrogate key.',
   UNIT_OF_MEASURE_ID Varchar(36) NOT NULL
  COMMENT 'The unit of measure identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a unit of measure in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   UNIT_OF_MEASURE_NAME Varchar(60)
  COMMENT 'The unit of measure name.',
@@ -5785,7 +5785,7 @@ CREATE TABLE DIMENSION_WAREHOUSE
  COMMENT 'The warehouse surrogate key.',
   WAREHOUSE_ID Varchar(36) NOT NULL
  COMMENT 'The warehouse identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a warehouse in the source.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   WAREHOUSE_NAME Varchar(60)
  COMMENT 'The warehouse name.',
@@ -5989,7 +5989,7 @@ CREATE TABLE DIMENSION_WEB_ORGANIZATION
  COMMENT 'The start number for the web organization long IP range.',
   LONG_IP_END_NUMBER Int
  COMMENT 'The end number for the web organization long IP range.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -6128,7 +6128,7 @@ CREATE TABLE DIMENSION_WORK_ORDER_CATEGORY
  COMMENT 'The work order category surrogate key.',
   WORK_ORDER_CATEGORY_ID Varchar(36) NOT NULL
  COMMENT 'The work order category identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an work order category in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -6163,7 +6163,7 @@ CREATE TABLE DIMENSION_WORK_ORDER_PHASE
  COMMENT 'The work order phase surrogate key.',
   WORK_ORDER_PHASE_ID Varchar(36) NOT NULL
  COMMENT 'The work order phase identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an work order phase in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -6198,7 +6198,7 @@ CREATE TABLE DIMENSION_WORK_ORDER_STATUS
  COMMENT 'The work order status surrogate key.',
   WORK_ORDER_STATUS_ID Varchar(36) NOT NULL
  COMMENT 'The work order status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an work order status in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   WORK_ORDER_STATUS_DESC Varchar(255)
  COMMENT 'The work order status description.',
@@ -6233,7 +6233,7 @@ CREATE TABLE DIMENSION_WORK_ORDER_TYPE
  COMMENT 'The work order type surrogate key.',
   WORK_ORDER_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The work order type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an work order type in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   WORK_ORDER_TYPE_DESC Varchar(255)
  COMMENT 'The work order type description.',
@@ -6268,7 +6268,7 @@ CREATE TABLE DIMENSION_WORK_ORDER_VARIANCE
  COMMENT 'The work order variance surrogate key.',
   WORK_ORDER_VARIANCE_ID Varchar(36) NOT NULL
  COMMENT 'The work order variance identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an work order variance in the source.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -6333,7 +6333,7 @@ CREATE TABLE FACT_ACCOUNT_PAYABLE
  COMMENT 'The contract surrogate key.  This relates to the contract dimension.',
   ACCOUNT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The account surrogate key.  This relates to the account dimension.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   TRXN_DATE_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The transaction date surrogate key.  This relates to the day dimension.',
@@ -6395,7 +6395,7 @@ CREATE TABLE FACT_ACCOUNT_RECEIVABLE
  COMMENT 'The receivable identifier in the source system.  It is a degenerate dimension in the fact table.',
   RECEIVABLE_LINE_ID Varchar(36) NOT NULL
  COMMENT 'The receivable line identifier in the source system.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   JOURNAL_DATE_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The journal date surrogate key.  This relates to the day dimension.',
@@ -6470,7 +6470,7 @@ CREATE TABLE FACT_ADVERTISEMENT_IMPRESSION
  COMMENT 'The keyword phrase surrogate key.  This relates to the keyword phrase dimension.',
   PRODUCT_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The product surrogate key.  This relates to the product dimension.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   TRXN_CURRENCY_SK Int NOT NULL DEFAULT 0
  COMMENT 'The transaction currency surrogate key.  This relates to the currency dimension.',
@@ -6515,7 +6515,7 @@ CREATE TABLE FACT_BILLING
  COMMENT 'The invoice identifier in the source system.  It is a degenerate dimension in the fact table.',
   INVOICE_LINE_ID Varchar(36) NOT NULL
  COMMENT 'The invoice line identifier in the source system.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   BILL_STATUS_SK Int NOT NULL DEFAULT 0
  COMMENT 'The bill status surrogate key.  This relates to the bill status dimension.',
@@ -6681,7 +6681,7 @@ CREATE TABLE FACT_CASE
  COMMENT 'The case surrogate key.  This relates to the case dimension.',
   BUSINESS_UNIT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The business unit surrogate key.  This relates to the business unit dimension.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   AGREEMENT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The service agreement surrogate key.  This relates to the agreement dimension.',
@@ -6760,7 +6760,7 @@ CREATE TABLE FACT_CONTACT_CENTER_CALL
  COMMENT 'The call identifier in the source system.  It is a degenerate dimension in the fact table.',
   BUSINESS_UNIT_ID Varchar(36) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The business unit identifier in the source system.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   AGENT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The agent surrogate key.  This relates to the person dimension.',
@@ -6879,7 +6879,7 @@ CREATE TABLE FACT_CONTACT_CENTER_OUT_CALL
  COMMENT 'The call identifier in the source system.  It is a degenerate dimension in the fact table.',
   BUSINESS_UNIT_ID Varchar(36) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The business unit identifier in the source system.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   BUSINESS_UNIT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The business unit surrogate key.  This relates to the business unit dimension.',
@@ -7084,7 +7084,7 @@ CREATE TABLE FACT_PAYABLE_TIME
  COMMENT 'The transaction currency surrogate key.  This relates to the currency dimension.',
   BASE_CURRENCY_SK Int NOT NULL DEFAULT 0
  COMMENT 'The base currency surrogate key.  This relates to the currency dimension.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   TIME_REPORT_ID Varchar(36) NOT NULL
  COMMENT 'The time report identifier in the source system.  It is a degenerate dimension in the fact table.',
@@ -7117,7 +7117,7 @@ CREATE TABLE FACT_PERSON_APPLICATION
 (
   APPLICATION_ID Varchar(36) NOT NULL
  COMMENT 'The application identifier in the source system.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   APPLICANT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The applicant person surrogate key.  This relates to the person dimension.',
@@ -7230,7 +7230,7 @@ CREATE TABLE FACT_PHYSICAL_INVENTORY
  COMMENT 'The supplier surrogate key.  This relates to the supplier dimension.',
   INV_UOM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The inventory unit of measure surrogate key.  This relates to the unit of measure dimension.',
-  SOURCE_SYSTEM_SK Int 
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   TRXN_CURRENCY_SK Int DEFAULT 0
  COMMENT 'The transaction currency surrogate key.  This relates to the currency dimension.',
@@ -7273,7 +7273,7 @@ CREATE TABLE FACT_PROCUREMENT
  COMMENT 'The requisition identifier in the source system.  It is a degenerate dimension in the fact table.',
   REQUISITION_LINE_ID Varchar(36) NOT NULL
  COMMENT 'The requisition line identifier in the source system.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PRODUCT_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The product surrogate key.  This relates to the product dimension.',
@@ -7361,7 +7361,7 @@ CREATE TABLE FACT_PURCHASE_ORDER
  COMMENT 'The purchase order identifier in the source system.  It is a degenerate dimension in the fact table.',
   PURCHASE_ORDER_LINE_ID Varchar(36) NOT NULL DEFAULT '1'
  COMMENT 'The source system purchase order line identifier (number).',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PRODUCT_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The product surrogate key.  This relates to the product dimension.',
@@ -7422,7 +7422,7 @@ CREATE TABLE FACT_REQUISITION
  COMMENT 'The requisition identifier in the source system.  It is a degenerate dimension in the fact table.',
   REQUISITION_LINE_ID Varchar(36) NOT NULL
  COMMENT 'The requisition line identifier in the source system.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PRODUCT_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The product surrogate key.  This relates to the product dimension.',
@@ -7465,7 +7465,7 @@ CREATE TABLE FACT_RETURN
  COMMENT 'The return authorization number.  It is a degenerate dimension in the fact table.',
   RETURN_AUTHORIZATION_LINE_ID Varchar(36) NOT NULL DEFAULT '1'
  COMMENT 'The return authorization line identifier.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   AUTHORIZER_SK Int NOT NULL DEFAULT 0
  COMMENT 'The authorizer surrogate key.  This relates to the person dimension.',
@@ -7620,7 +7620,7 @@ CREATE TABLE FACT_SALES_OPPORTUNITY
  COMMENT 'The sales opportunity identifier in the source system.  It is a degenerate dimension in the order capture fact table.',
   SALES_OPPORTUNITY_LINE_ID Varchar(36) NOT NULL DEFAULT '1'
  COMMENT 'The sales opportunity line identifier.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_SK Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   BUSINESS_UNIT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The business unit surrogate key.  This relates to the business unit dimension.',
@@ -7733,7 +7733,7 @@ CREATE TABLE FACT_SHIPMENT
  COMMENT 'The source system shipment identifier.  A degenerate dimension in this context.',
   SHIPMENT_LINE_ID Varchar(36) NOT NULL DEFAULT '1'
  COMMENT 'The source system shipment line identifier (number).',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   BUSINESS_UNIT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The business unit surrogate key.  This relates to the business unit dimension.',
@@ -7868,7 +7868,7 @@ CREATE TABLE FACT_SHIPPING_NOTICE
  COMMENT 'The shipping notice identifier in the source system.  It is a degenerate dimension in the fact table.',
   SHIPPING_NOTICE_LINE_ID Varchar(36) NOT NULL DEFAULT '1'
  COMMENT 'The source system shipping notice line identifier (number).',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   BUSINESS_UNIT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The business unit surrogate key.  This relates to the business unit dimension.',
@@ -7925,7 +7925,7 @@ CREATE TABLE FACT_WAREHOUSE_RECEIPT
  COMMENT 'The warehouse receipt identifier in the source system.  It is a degenerate dimension in the fact table.',
   WAREHOUSE_RECEIPT_LINE_ID Varchar(36) NOT NULL DEFAULT '1'
  COMMENT 'The source system warehouse receipt line identifier (number).',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   BUSINESS_UNIT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The business unit surrogate key.  This relates to the business unit dimension.',
@@ -7992,7 +7992,7 @@ CREATE TABLE FACT_WEB_PAGE_VIEW
  COMMENT 'The web visitor surrogate key.  This relates to the web visitor dimension.',
   WEB_FILE_SK Int NOT NULL DEFAULT 0
  COMMENT 'The web file surrogate key.  This relates to the web file dimension.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   REQUEST_DATE_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The page request date surrogate key.',
@@ -8060,7 +8060,7 @@ CREATE TABLE FACT_WEB_SITE_REFERER
  COMMENT 'The referral date surrogate key.  This column may be used to partition the fact table by time.',
   WEB_FILE_SK Int NOT NULL DEFAULT 0
  COMMENT 'The web file surrogate key.  This relates to the web file dimension.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key (in the case of web server logs, this will be the parent key).  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -8103,7 +8103,7 @@ CREATE TABLE FACT_WEB_SITE_VISIT
  COMMENT 'The geographic location surrogate key.  This relates to the geographic location dimension.',
   VISIT_DATE_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The visit date surrogate key.  This column may be used to partition the fact table by time.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key (in the case of web server logs, this will be the parent key).  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -8193,7 +8193,7 @@ CREATE TABLE FACT_WORKFORCE_OVERVIEW
  COMMENT 'The contract surrogate key.  This relates to the contract dimension.',
   EMPLOYEE_SK Int NOT NULL DEFAULT 0
  COMMENT 'The employee surrogate key.  This relates to the person dimension.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -8256,7 +8256,7 @@ CREATE TABLE FACT_WORK_ORDER
  COMMENT 'The work order line identifier in the source system.',
   BUSINESS_UNIT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The business unit surrogate key.  This relates to the business unit dimension.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All dimensions and base grain fact tables must include this column to enable multiple source system capability',
   COMPANY_SK Int NOT NULL DEFAULT 0
  COMMENT 'The company surrogate key.  This relates to the company dimension.',
@@ -8341,7 +8341,7 @@ CREATE TABLE STAGE_ACCOUNT
  COMMENT 'The account identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an account in the source.',
   ACCOUNT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system account SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -8398,7 +8398,7 @@ CREATE TABLE STAGE_ACCOUNT_HIERARCHY
  COMMENT 'The parent account identifier.',
   ACCOUNT_ID Varchar(36)
  COMMENT 'The (child) account identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   ACCOUNT_NAME Varchar(60)
  COMMENT 'The (child) account name.',
@@ -8426,7 +8426,7 @@ CREATE TABLE STAGE_ADVERTISEMENT
 (
   AD_ID Varchar(36) NOT NULL
  COMMENT 'The advertisement identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an advertisement in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  This relates to the hosted client admin table.',
@@ -8493,7 +8493,7 @@ CREATE TABLE STAGE_ADVERTISEMENT_IMPRESSION
 (
   IMPRESSION_DATE DATETIME NULL
  COMMENT 'The impression date.',
-  SOURCE_SYSTEM_ID Int DEFAULT 1
+  SOURCE_SYSTEM_ID Int DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -8621,7 +8621,7 @@ CREATE TABLE STAGE_AGREEMENT
  COMMENT 'The agreement line number.',
   AGREEMENT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system agreement SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   AGREEMENT_DESC Varchar(255)
  COMMENT 'The agreement description.',
@@ -8662,7 +8662,7 @@ CREATE TABLE STAGE_APPLICATION_STATUS
 (
   APPLICATION_STATUS_ID Varchar(36) NOT NULL
  COMMENT 'The application status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a application status in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -8689,7 +8689,7 @@ CREATE TABLE STAGE_BANK_ACCOUNT
 (
   BANK_ACCOUNT_ID Varchar(36) NOT NULL
  COMMENT 'The bank account identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a bank account in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   BANK_ACCOUNT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system bank account SETID.  This column is often used as part of the unique identifier.',
@@ -8743,7 +8743,7 @@ CREATE TABLE STAGE_BILLING
  COMMENT 'The invoice identifier in the source system.  It is a degenerate dimension in the fact table.',
   INVOICE_LINE_ID Varchar(36) NOT NULL
  COMMENT 'The invoice line identifier in the source system.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -8840,7 +8840,7 @@ CREATE TABLE STAGE_BILL_STATUS
 (
   BILL_STATUS_ID Varchar(36) NOT NULL
  COMMENT 'The bill status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a bill status in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -8874,7 +8874,7 @@ CREATE TABLE STAGE_BILL_TYPE
 (
   BILL_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The bill type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a bill type in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   BILL_TYPE_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system bill type SETID.  This column is often used as part of the unique identifier.',
@@ -8907,7 +8907,7 @@ CREATE TABLE STAGE_BUDGET_FORECAST
  COMMENT 'The budget forecast identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a budget forecast  in the source.',
   BUDGET_FRCST_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system budget forecast SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The budget forecast reference effective date.',
@@ -8940,7 +8940,7 @@ CREATE TABLE STAGE_BUSINESS_UNIT
 (
   BUSINESS_UNIT_ID Varchar(36) NOT NULL
  COMMENT 'The business unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a business unit in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   BUSINESS_UNIT_NAME Varchar(60)
  COMMENT 'The business unit name.',
@@ -9035,7 +9035,7 @@ CREATE TABLE STAGE_BUSINESS_UNIT_HIERARCHY
  COMMENT 'The parent business unit identifier.',
   BUSINESS_UNIT_ID Varchar(36) NOT NULL
  COMMENT 'The (child) business unit identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   PARENT_BUSINESS_UNIT_NAME Varchar(60)
  COMMENT 'The parent business unit name.',
@@ -9066,7 +9066,7 @@ CREATE TABLE STAGE_CALL_RESULT
 (
   CALL_RESULT_ID Varchar(36) NOT NULL
  COMMENT 'The call result identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a call result in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   CALL_RESULT_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system call result SETID.  This column is often used as part of the unique identifier.',
@@ -9103,7 +9103,7 @@ CREATE TABLE STAGE_CALL_TYPE
  COMMENT 'The call type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a call type in the source.',
   CALL_TYPE_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system call type SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All STAGEs and base grain fact tables must include this column to enable multiple source system capability.',
   EFFECTIVE_DATE  DATETIME 
  COMMENT 'The effective date.',
@@ -9136,7 +9136,7 @@ CREATE TABLE STAGE_CAMPAIGN_WAVE
  COMMENT 'The marketing campaign wave identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a marketing campaign wave in the source.  This column should be valued at 1 if null.',
   CAMPAIGN_WAVE_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system campaign wave SETID.  In PeopleSoft, this column is often used as part of the unique identifier, similar to the MANDT (CLIENT) column in SAP.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   CAMPAIGN_NAME Varchar(60)
  COMMENT 'The campaign name.',
@@ -9233,7 +9233,7 @@ CREATE TABLE STAGE_CARRIER
 (
   CARRIER_ID Varchar(36) NOT NULL,
   CARRIER_SETID Varchar(5) NOT NULL DEFAULT 'SHARE',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1,
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0,
   CARRIER_NAME Varchar(60),
   CARRIER_DESC Varchar(255),
   FREIGHT_FORWARD_IND Char(1),
@@ -9276,7 +9276,7 @@ CREATE TABLE STAGE_CASE
 (
   CASE_ID Varchar(36) NOT NULL
  COMMENT 'The caes identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a case in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   BUSINESS_UNIT_ID Varchar(36) DEFAULT 'SHARE'
  COMMENT 'The business unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a business unit in the source.',
@@ -9390,7 +9390,7 @@ CREATE TABLE STAGE_CASE_PRIORITY
 (
   CASE_PRIORITY_ID Varchar(36) NOT NULL
  COMMENT 'The case priority identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a case priority in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   CASE_PRIORITY_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system case priority SETID.  This column is often used as part of the unique identifier.',
@@ -9425,7 +9425,7 @@ CREATE TABLE STAGE_CASE_SEVERITY
 (
   CASE_SEVERITY_ID Varchar(36) NOT NULL
  COMMENT 'The case severity identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a case severity in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   CASE_SEVERITY_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system case severity SETID.  This column is often used as part of the unique identifier.',
@@ -9456,7 +9456,7 @@ CREATE TABLE STAGE_CASE_STATUS
  COMMENT 'The case status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a case status in the source.',
   CASE_STATUS_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system case status SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -9491,7 +9491,7 @@ CREATE TABLE STAGE_CHARTFIELD
  COMMENT 'The chartfield identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a chartfield in the source.',
   CHARTFIELD_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system chartfield SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int DEFAULT 1
+  SOURCE_SYSTEM_ID Int DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   CHARTFIELD_TYPE_NAME Varchar(60)
  COMMENT 'The chartfield type name.',
@@ -9521,7 +9521,7 @@ CREATE TABLE STAGE_CLASSIFICATION
  COMMENT 'The classification identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a classification in the source.',
   CLASSIFICATION_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system classification SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The class effective date.',
@@ -9550,7 +9550,7 @@ CREATE TABLE STAGE_COMPANY
 (
   COMPANY_ID Varchar(36) NOT NULL
  COMMENT 'The company identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a company in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -9621,7 +9621,7 @@ CREATE TABLE STAGE_COMPANY_PAYGROUP
  COMMENT 'The company paygroup identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a company paygroup in the source.',
   PAYGROUP_ID Varchar(36) NOT NULL
  COMMENT 'The paygroup identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a paygroup in the source',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -9678,7 +9678,7 @@ CREATE TABLE STAGE_CONTACT_CENTER_CALL
  COMMENT 'The case identifier in the source system.  This relates to the case stage table.',
   CURRENCY_ID Varchar(36)
  COMMENT 'The currency identifier in the source system.  This relates to the currency stage table.',
-  SOURCE_SYSTEM_ID Int DEFAULT 1
+  SOURCE_SYSTEM_ID Int DEFAULT 0
  COMMENT 'The source system identifier in the source system.  All stage tables and base grain stage tables must include this column to enable multiple source system capability.',
   CALL_ID Varchar(36)
  COMMENT 'The call identifier in the source system.  It is a degenerate stage table in the stage table.',
@@ -9741,7 +9741,7 @@ CREATE TABLE STAGE_CONTRACT
  COMMENT 'The contract identifier (number) in the source system.  Alone, or in combination with other columns, this value uniquely identifies a contract in the source.',
   BUSINESS_UNIT_ID Varchar(36) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The business unit identifier in the source system.  It may be used in combination with other identifiers to uniquely identify a stage in the source system.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -9774,7 +9774,7 @@ CREATE TABLE STAGE_COST_CENTER
 (
   COST_CENTER_ID Varchar(36) NOT NULL
  COMMENT 'The cost center identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a cost center in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   COST_CENTER_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The source system cost center SETID.  This column is often used as part of the unique identifier.',
@@ -9805,7 +9805,7 @@ CREATE TABLE STAGE_CURRENCY
 (
   CURRENCY_ID Varchar(36) NOT NULL
  COMMENT 'The currency identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a currency in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   CURRENCY_NAME Varchar(60)
  COMMENT 'The currency name.',
@@ -9846,7 +9846,7 @@ CREATE TABLE STAGE_CUSTOMER
  COMMENT 'The customer identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a customer in the source.',
   CUSTOMER_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system customer SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   CUSTOMER_NAME Varchar(60)
  COMMENT 'The customer name.  If the customer is a person, the name may be formatted FAMILY NAME, GIVEN NAME.',
@@ -10013,7 +10013,7 @@ CREATE TABLE STAGE_CUSTOMER_CONTACT
 (
   CUSTOMER_CONTACT_ID Varchar(36) NOT NULL
  COMMENT 'The customer contact identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a customer contact in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   CUSTOMER_ID Varchar(36) NOT NULL
  COMMENT 'The customer identifier in the source system.',
@@ -10045,7 +10045,7 @@ CREATE TABLE STAGE_DEPARTMENT
  COMMENT 'The department identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a department in the source.',
   DEPARTMENT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system department SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   DEPARTMENT_NAME Varchar(60)
  COMMENT 'The department name.',
@@ -10098,7 +10098,7 @@ CREATE TABLE STAGE_DOCUMENT_TYPE
  COMMENT 'The document type identifier in the source system.',
   DOCUMENT_TYPE_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system document type SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -10132,7 +10132,7 @@ CREATE TABLE STAGE_EMPLOYEE_JOB_ACTION
  COMMENT 'The job action identifier in the source system.',
   EFFECTIVE_DATE DATETIME NOT NULL
  COMMENT 'The job action effective date.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   JOB_ACTION_SEQUENCE_ID Smallint
  COMMENT 'The job action sequence identifier (number) in the source system.',
@@ -10323,7 +10323,7 @@ CREATE TABLE STAGE_FISCAL_DAY
  COMMENT 'The date (date datatype).',
   BUSINESS_UNIT_ID Varchar(36) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The business unit identifier in the source system.  It may be used in combination with other identifiers to uniquely identify a stage in the source system.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   FISCAL_PERIOD_ID Varchar(36) NOT NULL
  COMMENT 'The fiscal period identifier in the source system.',
@@ -10381,7 +10381,7 @@ CREATE TABLE STAGE_FISCAL_PERIOD
  COMMENT 'This fiscal period in the source system.',
   BUSINESS_UNIT_ID Varchar(36) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The business unit identifier in the source system.  It may be used in combination with other identifiers to uniquely identify a dimension in the source system.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -10436,7 +10436,7 @@ CREATE TABLE STAGE_FUND
  COMMENT 'The fund identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a fund in the source.',
   FUND_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system fund SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The fund effective date.',
@@ -10651,7 +10651,7 @@ CREATE TABLE STAGE_GL_ADJUSTMENT
  COMMENT 'The general ledger adjustment identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a general ledger adjustment in the source.',
   GL_ADJUSTMENT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system general ledger adjustment SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The general ledger adjustment effective date.',
@@ -10682,7 +10682,7 @@ CREATE TABLE STAGE_GL_BOOK
  COMMENT 'The general ledger book code identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a general ledger book in the source.',
   GL_BOOK_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system general ledger book SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The general ledger book effective date.',
@@ -10711,7 +10711,7 @@ CREATE TABLE STAGE_GL_POSTED_TRANSACTION
 (
   TRXN_ID Varchar(36) NOT NULL
  COMMENT 'The transaction identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a transaction in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   TRXN_DATE DATETIME NULL
  COMMENT 'The general ledger transaction date.',
@@ -10810,7 +10810,7 @@ CREATE TABLE STAGE_JOBCODE
  COMMENT 'The jobcode identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a jobcode in the source.',
   JOBCODE_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system jobcode SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -10907,7 +10907,7 @@ CREATE TABLE STAGE_JOB_ACTION
 (
   JOB_ACTION_ID Varchar(36) NOT NULL
  COMMENT 'The job action identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a job action in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -10946,7 +10946,7 @@ CREATE TABLE STAGE_LEDGER
  COMMENT 'The ledger identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a ledger in the source.',
   LEDGER_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system ledger SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -10979,7 +10979,7 @@ CREATE TABLE STAGE_LOCATION
  COMMENT 'The location identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a location in the source.',
   LOCATION_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
  COMMENT 'The effective date.',
@@ -11044,7 +11044,7 @@ CREATE TABLE STAGE_MARKETING_CHANNEL
  COMMENT 'The marketing channel identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a region in the source.',
   CHANNEL_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   CHANNEL_NAME Varchar(60)
  COMMENT 'The marketing channel name.',
@@ -11085,7 +11085,7 @@ CREATE TABLE STAGE_MARKETING_SEGMENT
  COMMENT 'The marketing segment identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a marketing campaign in the source.',
   SEGMENT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   SEGMENT_NAME Varchar(60)
  COMMENT 'The marketing segment name.',
@@ -11132,7 +11132,7 @@ CREATE TABLE STAGE_MARKETING_STATUS
 (
   MARKETING_STATUS_ID Varchar(36) NOT NULL
  COMMENT 'The marketing status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a marketing status in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -11161,7 +11161,7 @@ CREATE TABLE STAGE_OPERATING_UNIT
  COMMENT 'The operating unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an operating unit in the source.',
   OPERATING_UNIT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system operating unit SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -11196,7 +11196,7 @@ CREATE TABLE STAGE_ORDER
  COMMENT 'The order (capture) line source system line number.  It is a degenerate dimension in the order capture fact table.',
   BUSINESS_UNIT_ID Varchar(36) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The business unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a business unit in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   ORDER_DESC Varchar(255)
  COMMENT 'The order capture description.',
@@ -11340,7 +11340,7 @@ CREATE TABLE STAGE_ORDER_STATUS
  COMMENT 'The order status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an order status in the source.',
   ORDER_STATUS_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   ORDER_STATUS_NAME Varchar(60)
  COMMENT 'The order status name.',
@@ -11367,7 +11367,7 @@ CREATE TABLE STAGE_ORDER_TYPE
 (
   ORDER_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The order type identifier in the source system.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   ORDER_TYPE_NAME Varchar(60)
  COMMENT 'The order type name.',
@@ -11395,7 +11395,7 @@ CREATE TABLE STAGE_PARTNER
 (
   PARTNER_ID Varchar(36) NOT NULL
  COMMENT 'The partner identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a partner in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -11432,7 +11432,7 @@ CREATE TABLE STAGE_PARTNER_CONTACT
 (
   PARTNER_CONTACT_ID Varchar(36) NOT NULL
  COMMENT 'The partner contact identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a partner contact in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -11459,7 +11459,7 @@ CREATE TABLE STAGE_PAYABLE_TIME
  COMMENT 'The time report identifier in the source system.  It is a degenerate dimension in the fact table.',
   TIME_REPORT_LINE_ID Varchar(36) NOT NULL
  COMMENT 'The time report line identifier in the source system.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -11540,7 +11540,7 @@ CREATE TABLE STAGE_PAYMENT_METHOD
 (
   PAYMENT_METHOD_ID Varchar(36) NOT NULL
  COMMENT 'The payment method identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a payment method in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   PAYMENT_METHOD_NAME Varchar(60)
  COMMENT 'The payment method name.',
@@ -11568,7 +11568,7 @@ CREATE TABLE STAGE_PAYMENT_TERMS
  COMMENT 'The payment terms identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a payment term in the source.',
   PAYMENT_TERMS_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system payment terms SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -11602,7 +11602,7 @@ CREATE TABLE STAGE_PERSON
  COMMENT 'The person identifier in the source system.  Alone, or in combination with other columns, (e.g., business unit, source system), this value uniquely identifies an person in the source.',
   PERSON_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -11811,7 +11811,7 @@ CREATE TABLE STAGE_PERSON_APPLICATION
 (
   APPLICATION_ID Varchar(36) NOT NULL
  COMMENT 'The application identifier in the source system.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -11899,7 +11899,7 @@ CREATE TABLE STAGE_PHYSICAL_INVENTORY
  COMMENT 'The product lot identifier in the source system.  Alone, or in combination with other columns, (e.g., business unit, source system), this value uniquely identifies an product lot in the source.',
   BUSINESS_UNIT_ID Varchar(36) NOT NULL DEFAULT '0'
  COMMENT 'The business unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a business unit in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -11942,7 +11942,7 @@ CREATE TABLE STAGE_POSITION
 (
   POSITION_ID Varchar(36) NOT NULL
  COMMENT 'The position identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a position in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -12065,7 +12065,7 @@ CREATE TABLE STAGE_PRODUCT
  COMMENT 'The product identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a product in the source.',
   PRODUCT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   PRODUCT_CODE Varchar(32)
  COMMENT 'The product code.',
@@ -12184,7 +12184,7 @@ CREATE TABLE STAGE_PROGRAM
  COMMENT 'The program identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a program in the source.',
   PROGRAM_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The program source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   EFFECTIVE_DATE  DATETIME 
  COMMENT 'The program effective date.',
@@ -12215,7 +12215,7 @@ CREATE TABLE STAGE_PROJECT
  COMMENT 'The project identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a project in the source.',
   PROJECT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system project SETID.  In PeopleSoft, this column is often used as part of the unique identifier, similar to the MANDT (CLIENT) column in SAP.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   PROJECT_DESC Varchar(255)
  COMMENT 'The project description.',
@@ -12250,7 +12250,7 @@ CREATE TABLE STAGE_PROVIDER_GROUP
  COMMENT 'The provider group identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a provider group in the source.',
   PROVIDER_GROUP_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system provider group SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -12344,7 +12344,7 @@ CREATE TABLE STAGE_RECRUITMENT_CHANNEL
 (
   RECRUITMENT_CHANNEL_ID Varchar(36) NOT NULL
  COMMENT 'The recruitment channel identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a recruitment channel in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   RECRUITMENT_CHANNEL_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The recruitment channel source system SETID.  This column is often used as part of the unique identifier.',
@@ -12379,7 +12379,7 @@ CREATE TABLE STAGE_RECRUITMENT_EVENT
 (
   RECRUITMENT_EVENT_ID Varchar(36) NOT NULL
  COMMENT 'The recruitment event identifier in the source system.  Alone, or in combination with other columns, (e.g., recruitment event, setid, source system), this value uniquely identifies a recruitment event in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -12450,7 +12450,7 @@ CREATE TABLE STAGE_REGION
 (
   REGION_ID Varchar(36) NOT NULL
  COMMENT 'The region identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a region in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   REGION_NAME Varchar(60)
  COMMENT 'The region name.',
@@ -12479,7 +12479,7 @@ CREATE TABLE STAGE_REGULATORY_REGION
 (
   REGULATORY_REGION_ID Varchar(36) NOT NULL
  COMMENT 'The regulatory region source system identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -12565,7 +12565,7 @@ CREATE TABLE STAGE_RETURN
  COMMENT 'The return authorization number.  It is a degenerate dimension in the fact table.',
   RETURN_AUTHORIZATION_LINE_ID Varchar(36) NOT NULL DEFAULT '1'
  COMMENT 'The return authorization line identifier.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_ID Int NOT NULL
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   PRODUCT_ID Varchar(36)
  COMMENT 'The product identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a product in the source.',
@@ -12634,7 +12634,7 @@ CREATE TABLE STAGE_RETURN_REASON
 (
   RETURN_REASON_ID Varchar(36) NOT NULL
  COMMENT 'The return reason identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an return reason in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   RETURN_REASON_NAME Varchar(60)
  COMMENT 'The return reason name.',
@@ -12662,7 +12662,7 @@ CREATE TABLE STAGE_RETURN_TYPE
 (
   RETURN_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The return type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an return type in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   RETURN_TYPE_NAME Varchar(60)
  COMMENT 'The return type name.',
@@ -12691,7 +12691,7 @@ CREATE TABLE STAGE_SALARY_PLAN
  COMMENT 'The salary admin plan identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a salary admin plan in the source.',
   SALARY_PLAN_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system salary admin plan SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -12812,7 +12812,7 @@ CREATE TABLE STAGE_SALES_CHANNEL
  COMMENT 'The sales channel identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a sales channel in the source.',
   SALES_CHANNEL_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The sales channel source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -12842,7 +12842,7 @@ CREATE TABLE STAGE_SALES_LEAD
  COMMENT 'The sales lead identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a sales lead in the source.',
   BUSINESS_UNIT_ID Varchar(36) NOT NULL
  COMMENT 'The business unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a business unit in the source. In this context, it is used to facilitate updates from PeopleSoft source systems, it should not be displayed.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -12935,7 +12935,7 @@ CREATE TABLE STAGE_SALES_LEAD_CHANNEL
  COMMENT 'The lead channel identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a lead channel in the source.',
   SALES_LEAD_CHANNEL_SETID Varchar(5) DEFAULT 'SHARE'
  COMMENT 'The lead channel source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int DEFAULT 1
+  SOURCE_SYSTEM_ID Int DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -12962,7 +12962,7 @@ CREATE TABLE STAGE_SALES_LEAD_TYPE
 (
   SALES_LEAD_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The sales lead type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an sales lead type in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -12991,7 +12991,7 @@ CREATE TABLE STAGE_SALES_OPPORTUNITY
  COMMENT 'The sales opportunity identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a sales opportunity in the source.',
   BUSINESS_UNIT_ID Varchar(36) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The business unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a business unit in the source. In this context, it is used to facilitate updates from PeopleSoft source systems, it should not be displayed.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -13102,7 +13102,7 @@ CREATE TABLE STAGE_SHIPMENT
  COMMENT 'The source system shipment line identifier (number).',
   BUSINESS_UNIT_ID Varchar(36) DEFAULT 'SHARE'
  COMMENT 'The business unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a business unit in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -13223,7 +13223,7 @@ CREATE TABLE STAGE_SHIPMENT_PRIORITY
 (
   SHIP_PRIORITY_ID Varchar(36) NOT NULL
  COMMENT 'The shipment priority identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a shipment priority in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -13250,7 +13250,7 @@ CREATE TABLE STAGE_SHIPMENT_ROUTE
 (
   SHIP_ROUTE_ID Varchar(36) NOT NULL
  COMMENT 'The shipment route identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a shipment route in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -13283,7 +13283,7 @@ CREATE TABLE STAGE_SHIPMENT_TYPE
 (
   SHIP_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The shipment type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a shipment type in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -13312,7 +13312,7 @@ CREATE TABLE STAGE_SHIPPING_NOTICE
  COMMENT 'The shipping notice identifier in the source system.  It is a degenerate dimension in the fact table.',
   SHIPPING_NOTICE_LINE_ID Varchar(36) NOT NULL DEFAULT '1'
  COMMENT 'The source system shipping notice line identifier (number).',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -13370,7 +13370,7 @@ CREATE TABLE STAGE_STATISTICS
  COMMENT 'The statistics identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies statistics in the source.',
   STATISTICS_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The statistics source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   EFFECTIVE_DATE DATETIME NULL
  COMMENT 'The effective date.',
@@ -13399,7 +13399,7 @@ CREATE TABLE STAGE_SUBLEDGER
 (
   SUBLEDGER_ID Varchar(36) NOT NULL
  COMMENT 'The subledger identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a subledger in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   SUBLEDGER_NAME Varchar(60)
  COMMENT 'The subledger name.',
@@ -13434,7 +13434,7 @@ CREATE TABLE STAGE_SUPPLIER
  COMMENT 'The supplier identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a supplier in the source.',
   SUPPLIER_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -13553,7 +13553,7 @@ CREATE TABLE STAGE_TIME_REPORT_CODE
 (
   TIME_REPORT_CODE_ID Varchar(36) NOT NULL
  COMMENT 'The time report code identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a time report code in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -13592,7 +13592,7 @@ CREATE TABLE STAGE_TRANSACTION_STATUS
 (
   TRXN_STATUS_ID Varchar(36) NOT NULL
  COMMENT 'The transaction status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a transaction status in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -13624,7 +13624,7 @@ CREATE TABLE STAGE_TRANSACTION_TYPE
 (
   TRXN_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The transaction type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a transaction type in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -13659,7 +13659,7 @@ CREATE TABLE STAGE_UNIT_OF_MEASURE
 (
   UNIT_OF_MEASURE_ID Varchar(36) NOT NULL
  COMMENT 'The unit of measure identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a unit of measure in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   UNIT_OF_MEASURE_NAME Varchar(60)
  COMMENT 'The unit of measure name.',
@@ -13687,7 +13687,7 @@ CREATE TABLE STAGE_WAREHOUSE
 (
   WAREHOUSE_ID Varchar(36) NOT NULL
  COMMENT 'The warehouse identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a warehouse in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -13774,7 +13774,7 @@ CREATE TABLE STAGE_WAREHOUSE_RECEIPT
  COMMENT 'The shipping notice identifier in the source system.  It is a degenerate dimension in the fact table.',
   WAREHOUSE_RECEIPT_LINE_ID Varchar(36) NOT NULL DEFAULT '1'
  COMMENT 'The source system shipping notice line identifier (number).',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -13864,7 +13864,7 @@ CREATE TABLE STAGE_WEB_REQUEST
  COMMENT 'The IP address description, e.g., 192.168.0.100.',
   LONG_IP_NUMBER Int
  COMMENT 'The long IP address.',
-  SOURCE_SYSTEM_ID Int DEFAULT 1
+  SOURCE_SYSTEM_ID Int DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   REQUEST_DATE DATETIME NULL
  COMMENT 'The web page request date.',
@@ -13965,7 +13965,7 @@ CREATE TABLE STAGE_WORK_ORDER
  COMMENT 'The work order line identifier in the source system.',
   BUSINESS_UNIT_ID Varchar(36) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The business unit identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a busines unit in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -14038,7 +14038,7 @@ CREATE TABLE STAGE_WORK_ORDER_CATEGORY
 (
   WORK_ORDER_CATEGORY_ID Varchar(36) NOT NULL
  COMMENT 'The work order category identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an work order category in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK INT DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -14066,7 +14066,7 @@ CREATE TABLE STAGE_WORK_ORDER_PHASE
 (
   WORK_ORDER_PHASE_ID Varchar(36) NOT NULL
  COMMENT 'The work order phase identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an work order phase in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   WORK_ORDER_PHASE_NAME Varchar(60)
  COMMENT 'The work order phase name.',
@@ -14093,7 +14093,7 @@ CREATE TABLE STAGE_WORK_ORDER_STATUS
 (
   WORK_ORDER_STATUS_ID Varchar(36) NOT NULL
  COMMENT 'The work order status identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an work order status in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -14120,7 +14120,7 @@ CREATE TABLE STAGE_WORK_ORDER_TYPE
 (
   WORK_ORDER_TYPE_ID Varchar(36) NOT NULL
  COMMENT 'The work order type identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an work order type in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -14147,7 +14147,7 @@ CREATE TABLE STAGE_WORK_ORDER_VARIANCE
 (
   WORK_ORDER_VARIANCE_ID Varchar(36) NOT NULL
  COMMENT 'The work order variance identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an work order variance in the source.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int DEFAULT 0
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -14273,7 +14273,7 @@ CREATE TABLE TREE_ACCOUNT
  COMMENT 'The account level 10 identifier in the source system.',
   ACCOUNT_10_NAME Varchar(60)
  COMMENT 'The account level 10 name.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -14302,7 +14302,7 @@ CREATE TABLE TREE_BUSINESS_UNIT
  COMMENT 'The business unit tree surrogate key.',
   BUSINESS_UNIT_SK Int NOT NULL DEFAULT 0
  COMMENT 'The business unit level 0 surrogate key',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   BUSINESS_UNIT_0_ID Varchar(36)
  COMMENT 'The business unit level 0 identifier in the source system.',
@@ -14395,7 +14395,7 @@ CREATE TABLE TREE_PERSON
  COMMENT 'The person level 9 surrogate key',
   PERSON_10_SK Int
  COMMENT 'The person level 10 surrogate key',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  This enables multiple source system capability.',
   HOSTED_CLIENT_SK Int
  COMMENT 'The hosted client surrogate key.  The relates to the hosted client admin table.',
@@ -14520,7 +14520,7 @@ CREATE TABLE STAGE_ACCOUNT_PAYABLE
  COMMENT 'The purchase order identifier in the source system.  It is a degenerate dimension in the stage table.',
   WAREHOUSE_RECEIPT_ID Varchar(36)
  COMMENT 'The warehouse receipt identifier in the source system.  It is a degenerate dimension in the stage table.',
-  SOURCE_SYSTEM_ID Int DEFAULT 1
+  SOURCE_SYSTEM_ID Int DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   TRXN_AMT Decimal(26,2) DEFAULT 0
  COMMENT 'The transaction amount.',
@@ -14569,7 +14569,7 @@ CREATE TABLE STAGE_ACCOUNT_RECEIVABLE
  COMMENT 'The receivable identifier in the source system.  It is a degenerate dimension in the fact table.',
   RECEIVABLE_LINE_ID Varchar(36) NOT NULL
  COMMENT 'The receivable line identifier in the source system.  It is a degenerate dimension in the fact table.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All stages and base grain fact tables must include this column to enable multiple source system capability.',
   JOURNAL_DATE  DATETIME 
  COMMENT 'The journal entry date.',
@@ -14658,7 +14658,7 @@ CREATE TABLE STAGE_PRODUCT_LOT
  COMMENT 'The product lot identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies a product in the source.',
   PRODUCT_LOT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system product lot SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   PRODUCT_LOT_NAME Varchar(60)
  COMMENT 'The product lot name.',
@@ -14746,7 +14746,7 @@ CREATE TABLE STAGE_INVENTORY_TRANSACTION
 (
   TRXN_ID Varchar(36) NOT NULL
  COMMENT 'The inventory transaction source system identifier.  It is a degenerate dimension in the inventory transaction fact table.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   TRANSACTION_DATE  DATETIME  NOT NULL
  COMMENT 'The inventory transaction date.',
@@ -14813,7 +14813,7 @@ CREATE TABLE FACT_INVENTORY_TRANSACTION
  COMMENT 'The inventory transaction date surrogate key.  This column may be used to partition the fact table by time.',
   TRXN_ID Varchar(32) NOT NULL
  COMMENT 'The inventory transaction source system identifier.  It is a degenerate dimension in the inventory transaction fact table.',
-  SOURCE_SYSTEM_SK Int  NOT NULL
+  SOURCE_SYSTEM_SK Int  NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All dimensions and base grain fact tables must include this column to enable multiple source system capability.',
   BUSINESS_UNIT_SK Int DEFAULT 0
  COMMENT 'The business unit surrogate key.  This relates to the business unit dimension.',
@@ -15188,7 +15188,7 @@ CREATE TABLE DIMENSION_INVENTORY_ADJUSTMENT
  COMMENT 'The inventory adjustment identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an inventory adjustment in the source.',
   INV_ADJUSTMENT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system inventory adjustment SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_SK Int DEFAULT 1
+  SOURCE_SYSTEM_SK Int DEFAULT 0
  COMMENT 'The source system surrogate key.  All dimensions and base grain fact tables must include this column to enable multiple source system capability.',
   EFFECTIVE_DATE  DATETIME 
  COMMENT 'The inventory adjustment effective date.',
@@ -15252,7 +15252,7 @@ CREATE TABLE STAGE_BUDGET_FORECAST_ITEM
  COMMENT 'The budget forecast identifier.',
   BUDGET_FRCST_ITEM_ID Varchar(36) NOT NULL
  COMMENT 'The budget forecast item identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   BUDGET_FRCST_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The budget forecast SETID.  This column is often used as part of the unique identifier.',
@@ -15385,7 +15385,7 @@ CREATE TABLE STAGE_INVENTORY_ADJUSTMENT
  COMMENT 'The inventory adjustment identifier in the source system.  Alone, or in combination with other columns, this value uniquely identifies an inventory adjustment in the source.',
   INV_ADJUSTMENT_SETID Varchar(5) NOT NULL DEFAULT 'SHARE'
  COMMENT 'The source system inventory adjustment SETID.  This column is often used as part of the unique identifier.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system identifier.  This enables multiple source system capability.',
   EFFECTIVE_DATE  DATETIME 
  COMMENT 'The inventory adjustment effective date.',
@@ -15418,7 +15418,7 @@ CREATE TABLE STAGE_TREE_ACCOUNT
  COMMENT 'The source system account SETID.  In PeopleSoft, this column is often used as part of the unique identifier, similar to the MANDT (CLIENT) column in SAP.',
   HIERARCHY_TYPE_NAME Varchar(60) NOT NULL DEFAULT 'ACCOUNT'
  COMMENT 'The type of hierarchy.',
-  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 1
+  SOURCE_SYSTEM_ID Int NOT NULL DEFAULT 0
  COMMENT 'The source system surrogate key.  All dimensions and base grain fact tables must include this column to enable multiple source system capability.',
   EFFECTIVE_DATE  DATETIME 
  COMMENT 'The effective date.',
